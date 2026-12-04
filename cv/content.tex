@@ -1,0 +1,82 @@
+% ---------------------------------------------------------------
+%  CV content: the ONLY file to edit when something changes.
+%  Both layouts read it:
+%    cv-single.tex  -> one column, no photo (easy for applicant-tracking software)
+%    cv-sidebar.tex -> two columns with photo
+%  Build:  tectonic cv-single.tex   and   tectonic cv-sidebar.tex
+% ---------------------------------------------------------------
+
+\newcommand{\CVName}{Davide Teixeira}
+\newcommand{\CVTitle}{Data Scientist}
+
+% Contact details shown on the CV (keep phone and university email out).
+\newcommand{\CVEmail}{davidpcu@hotmail.com}
+\newcommand{\CVLinkedIn}{linkedin.com/in/davide-teixeira64}
+\newcommand{\CVGitHub}{github.com/teixdavide}
+\newcommand{\CVWebsite}{teixdavide.github.io}
+\newcommand{\CVLocation}{Porto, Portugal}
+
+\newcommand{\CVSummary}{%
+Data Scientist at Axians Portugal with an MSc in Computer Science and Engineering from FEUP
+and three years at Formula Student FEUP, from building a LiDAR perception pipeline to leading the
+Autonomous Systems Department. I enjoy learning fast and taking ownership of demanding problems.%
+}
+
+% \cventry{dates}{role}{organisation, place}{details: \item lines, or leave empty}
+\newcommand{\CVExperience}{%
+\cventry{Sep 2026 -- present}{Data Scientist}{Axians Portugal}{%
+  \item Working on data science and machine learning projects.}
+\cventry{Aug 2025 -- Jul 2026}{Research \& Development Engineer}{Formula Student FEUP, Porto}{}
+\cventry{Sep 2024 -- Aug 2025}{Autonomous Systems Department Leader}{Formula Student FEUP, Porto}{%
+  \item Led the department in the year the team built its first autonomous vehicle.
+  \item Led and mentored 11+ members across perception, planning, control, simulation and data.
+  \item Top 10 in the Driverless Cup Engineering Design Event at Formula Student Germany, the world's best engineering student competition.
+  \item Re-planned validation when little time remained to test two years of work.}
+\cventry{Apr 2023 -- Sep 2024}{Autonomous Systems Department Member}{Formula Student FEUP, Porto}{%
+  \item Built a LiDAR-only perception pipeline from scratch in ROS: ground removal, clustering and cone validation.}
+\cventry{Feb 2024 -- Jun 2024}{BSc Thesis: Cone Detection in LiDAR Point Clouds}{INESC TEC, Porto}{%
+  \item ROS~2 pipeline with RANSAC ground removal, DBSCAN clustering, cone validation and centre estimation.
+  \item 0.063\,m mean absolute error on cone positions in simulation (FSDS); also tested against OptiTrack motion capture.}
+\cventry{Jul 2023 -- Aug 2023}{Summer Internship}{Voltalia, Porto}{}%
+}
+
+% \cveducation{dates}{degree}{school}{details or empty}
+\newcommand{\CVEducation}{%
+\cveducation{Sep 2024 -- Jul 2026}{MSc in Computer Science and Engineering}{Faculdade de Engenharia da Universidade do Porto (FEUP)}{%
+  Thesis: \emph{Advanced control system of a Formula Student prototype with two independent single-wheel motors}, supervised by Prof.~Rui Esteves Araújo.
+  In simulation, torque vectoring cut skidpad lap times by 5--13\,\% against an open differential.}
+\cveducation{Sep 2022 -- Jul 2024}{BSc in Computer Science and Engineering}{Faculdade de Engenharia da Universidade do Porto (FEUP)}{}%
+}
+
+% \cvproject{name}{link}{one line}
+\newcommand{\CVProjects}{%
+\cvproject{Formula Student Autonomous Systems}{github.com/fs-feup/autonomous-systems-archive}{Original LiDAR cone detection for the team's ROS~2 stack. In team.}
+\cvproject{Gamma: Academic Social Network}{github.com/teixdavide/FEUP\_LBAW\_Gamma}{Laravel/PostgreSQL; built group requests and live notifications. In team.}
+\cvproject{Cogito Puzzle Solver}{github.com/teixdavide/FEUP\_IA\_Cogito}{Weighted A* and greedy search for a puzzle-game clone. In team.}
+\cvproject{Pac-Man Clone in Java}{github.com/teixdavide/FEUP\_LDTS\_Pacman}{Lanterna course clone with State and Strategy patterns. In team.}%
+}
+
+% \cvskill{group}{items}  (left and right halves; the one-column CV shows them side by side)
+\newcommand{\CVSkillsLeft}{%
+\cvskill{Languages}{Python, C++, Java, SQL}
+\cvskill{Data \& ML}{scikit-learn, pandas, Jupyter}%
+}
+\newcommand{\CVSkillsRight}{%
+\cvskill{Robotics}{ROS~2, Simulink, IPG CarMaker, Webots, Gazebo}
+\cvskill{Tools}{Git, Docker, Three.js, \LaTeX}%
+}
+\newcommand{\CVSkills}{\CVSkillsLeft\CVSkillsRight}
+
+\newcommand{\CVCertifications}{%
+\cvitem{HEV Professional Licence, Electrical Systems Officer (CarAcademy)}
+\cvitem{Formula Student Germany 2025 (participant)}
+\cvitem{Master Academic Typesetting with \LaTeX\ (Udemy)}%
+}
+
+\newcommand{\CVSpokenLanguages}{%
+\cvitem{Portuguese (native)}
+\cvitem{English (advanced)}
+\cvitem{French (basic)}%
+}
+
+\newcommand{\CVInterests}{literature, theory of computation, piano.}

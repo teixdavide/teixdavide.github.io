@@ -1,0 +1,81 @@
+% One-column CV without photo. Content lives in content.tex.
+% Build: tectonic cv-single.tex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.45cm,top=1.2cm,bottom=1.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\definecolor{navy}{HTML}{1B2A41}
+\definecolor{accent}{HTML}{3D7BD9}
+\definecolor{muted}{HTML}{5B6575}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.02}
+
+\titleformat{\section}{\color{navy}\large\bfseries\scshape}{}{0pt}{}[\vspace{-0.55em}{\color{navy}\rule{\linewidth}{0.7pt}}]
+\titlespacing*{\section}{0pt}{0.45em}{0.25em}
+
+\setlist[itemize]{leftmargin=1.1em,topsep=1pt,itemsep=0.5pt,parsep=0pt,label={\color{accent}\textbullet}}
+
+% --- how each kind of entry looks in this layout ---
+\newcommand{\cventry}[4]{%
+  \textbf{#2}\hfill{\color{muted}\small #1}\\
+  {\color{muted}#3}%
+  \if\relax\detokenize{#4}\relax\par\else\begin{itemize}#4\end{itemize}\fi
+  \vspace{0.25em}}
+\newcommand{\cveducation}[4]{%
+  \textbf{#2}\hfill{\color{muted}\small #1}\\
+  {\color{muted}#3}\par
+  \if\relax\detokenize{#4}\relax\else{\small #4}\par\fi
+  \vspace{0.25em}}
+\newcommand{\cvproject}[3]{\href{https://#2}{\textbf{#1}} -- #3\par\vspace{0.12em}}
+\newcommand{\cvskill}[2]{\textbf{#1:} #2\par}
+% Items in a list print inline, separated by semicolons.
+\newcommand{\cvsepnow}{}
+\newcommand{\cvitem}[1]{\cvsepnow#1\gdef\cvsepnow{\unskip;\ }}
+\newcommand{\cvinline}[1]{\gdef\cvsepnow{}#1}
+
+\input{content.tex}
+
+% Two-column skills table built from the same \CVSkills groups.
+\newcommand{\cvskillcolumns}{%
+  \begin{minipage}[t]{\linewidth}\raggedright\CVSkillsLeft\end{minipage} &
+  \begin{minipage}[t]{\linewidth}\raggedright\CVSkillsRight\end{minipage}}
+
+\begin{document}
+
+{\color{navy}\fontsize{24}{26}\selectfont\bfseries \CVName}\\[1pt]
+{\large\color{accent}\CVTitle}\\[4pt]
+{\small\color{muted}
+\CVLocation\ \ $\cdot$\ \ \href{mailto:\CVEmail}{\CVEmail}\ \ $\cdot$\ \ \href{https://\CVWebsite}{\CVWebsite}\\
+\href{https://\CVLinkedIn}{\CVLinkedIn}\ \ $\cdot$\ \ \href{https://\CVGitHub}{\CVGitHub}}
+
+\section{Summary}
+\CVSummary
+
+\section{Experience}
+\CVExperience
+
+\section{Education}
+\CVEducation
+
+\section{Projects}
+\CVProjects
+
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}X@{\hspace{1.5em}}X@{}}
+\cvskillcolumns
+\end{tabularx}
+
+\section{Certifications, Languages \& Interests}
+\textbf{Certifications:} \cvinline{\CVCertifications}.\par
+\textbf{Languages:} \cvinline{\CVSpokenLanguages}.\quad \textbf{Outside work:} \CVInterests\par
+
+\end{document}

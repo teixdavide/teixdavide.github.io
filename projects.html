@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects · Davide Teixeira</title>
+    <meta name="description" content="Selected projects by Davide Teixeira across data science, robotics, distributed systems and 3D graphics." />
+    <meta property="og:title" content="Projects · Davide Teixeira" />
+    <meta property="og:description" content="Selected projects by Davide Teixeira across data science, robotics, distributed systems and 3D graphics." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://teixdavide.github.io/projects.html" />
+    <meta name="theme-color" content="#0a1324" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1324'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%235b9bff'%3EDT%3C/text%3E%3C/svg%3E" />
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Header: the same on every page. To change the menu, edit it in each .html file. -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="index.html">davide<span>@</span>teixeira</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav">
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="formula-student.html">Formula Student</a></li>
+              <li><a href="msc-thesis.html">MSc Thesis</a></li>
+              <li><a href="bsc-thesis.html">BSc Thesis</a></li>
+              <li><a href="projects.html" aria-current="page">Projects</a></li>
+              <li><a href="education.html">Education</a></li>
+              <li><a href="about.html">About &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="page-head reveal">
+        <p class="section__label">Projects</p>
+        <h1 class="section__title">Selected work</h1>
+        <p class="section__lead">
+          Six projects across robotics, control, web, AI and programming languages. Most were built in teams, so each
+          card says which part was mine. Each one is also a planet on the home page.
+        </p>
+      </header>
+
+      <section class="section" aria-label="Project list">
+        <!--
+          To add a project: copy one <article> block and give it a new id.
+          data-planet / --planet set its colour, data-short its label on the home page.
+          The planets are read from this page, so nothing else needs changing.
+        -->
+        <div class="projects">
+          <article class="project-card reveal" id="fs-autonomous-systems" data-planet="#5b9bff" data-short="FS autonomous systems" style="--planet: #5b9bff">
+            <div class="project-card__planet" aria-hidden="true"></div>
+            <p class="project-card__area">Robotics · Formula Student · in team</p>
+            <h2>Formula Student Autonomous Systems</h2>
+            <p>
+              Formula Student FEUP's driverless stack, built by the team as ROS 2 packages in C++ and Python. I wrote the
+              original LiDAR cone-detection pipeline (RANSAC ground removal, DBSCAN clustering, cone validators, centre
+              estimation), since largely reworked by teammates, and created the Python metrics evaluator.
+            </p>
+            <ul class="tags">
+              <li>C++</li>
+              <li>ROS 2</li>
+              <li>PCL</li>
+              <li>Python</li>
+              <li>GitHub Actions</li>
+            </ul>
+            <a class="project-card__link" href="https://github.com/fs-feup/autonomous-systems-archive">View code</a>
+          </article>
+
+          <article class="project-card reveal" id="torque-vectoring" data-planet="#f2c14e" data-short="Torque vectoring" style="--planet: #f2c14e">
+            <div class="project-card__planet" aria-hidden="true"></div>
+            <p class="project-card__area">Control · MSc thesis</p>
+            <h2>Torque Vectoring and Traction Control</h2>
+            <p>
+              The thesis controller as a ROS 2 node: yaw-rate reference, yaw-moment PID, rear-wheel torque split and
+              per-wheel slip-based traction control on a 1 ms loop, with a TCP bridge to Simulink.
+            </p>
+            <ul class="tags">
+              <li>C++17</li>
+              <li>ROS 2</li>
+              <li>Python</li>
+              <li>Simulink</li>
+            </ul>
+            <a class="project-card__link" href="https://github.com/teixdavide/torque-vectoring">View code</a>
+          </article>
+
+          <article class="project-card reveal" id="gamma" data-planet="#9b8cff" data-short="Gamma" style="--planet: #9b8cff">
+            <div class="project-card__planet" aria-hidden="true"></div>
+            <p class="project-card__area">Web · in team</p>
+            <h2>Gamma: Academic Social Network</h2>
+            <p>
+              An academic social network built by a team of four for FEUP's LBAW course: Laravel 10 and PostgreSQL, with
+              posts, polls, groups, full-text search and Pusher notifications. I wrote the first login and registration,
+              group join requests, invite sending and real-time notifications for both.
+            </p>
+            <ul class="tags">
+              <li>Laravel</li>
+              <li>PHP</li>
+              <li>PostgreSQL</li>
+              <li>Tailwind CSS</li>
+              <li>Pusher</li>
+            </ul>
+            <a class="project-card__link" href="https://github.com/teixdavide/FEUP_LBAW_Gamma">View code</a>
+          </article>
+
+          <article class="project-card reveal" id="cogito" data-planet="#7ad3a8" data-short="Cogito solver" style="--planet: #7ad3a8">
+            <div class="project-card__planet" aria-hidden="true"></div>
+            <p class="project-card__area">AI · search · in team</p>
+            <h2>Cogito Puzzle Solver</h2>
+            <p>
+              A Python and Pygame clone of the puzzle game Cogito, built by a team of three, with 12 row-and-column
+              movement rules on a 9×9 board. I wrote the weighted A*, greedy and uniform-cost searches, three heuristics
+              and the move generator the solvers use.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Pygame</li>
+              <li>A* search</li>
+              <li>Heuristics</li>
+            </ul>
+            <a class="project-card__link" href="https://github.com/teixdavide/FEUP_IA_Cogito">View code</a>
+          </article>
+
+          <article class="project-card reveal" id="haskell-compiler" data-planet="#e07aa8" data-short="Haskell compiler" style="--planet: #e07aa8">
+            <div class="project-card__planet" aria-hidden="true"></div>
+            <p class="project-card__area">Programming languages · in team</p>
+            <h2>Stack Machine Interpreter and Compiler in Haskell</h2>
+            <p>
+              A pair project: an interpreter for a course-defined stack machine and a compiler for a small imperative
+              language with assignments, arithmetic, booleans, if-then-else and while loops. I wrote the interpreter and
+              the Parsec parser, and extended the compiler.
+            </p>
+            <ul class="tags">
+              <li>Haskell</li>
+              <li>Parsec</li>
+              <li>GHC</li>
+              <li>Compilers</li>
+            </ul>
+            <a class="project-card__link" href="https://github.com/teixdavide/FEUP_PFL_Parser">View code</a>
+          </article>
+
+          <article class="project-card reveal" id="pacman" data-planet="#f28c38" data-short="Pac-Man in Java" style="--planet: #f28c38">
+            <div class="project-card__planet" aria-hidden="true"></div>
+            <p class="project-card__area">Software engineering · in team</p>
+            <h2>Pac-Man Clone in Java</h2>
+            <p>
+              A Java and Lanterna Pac-Man clone built by a team of three for FEUP's LDTS course, using MVC with the State
+              and Strategy patterns. I wrote most of the arena, the ghost states and each ghost's movement strategy, plus
+              most of the 89 JUnit tests.
+            </p>
+            <ul class="tags">
+              <li>Java</li>
+              <li>Lanterna</li>
+              <li>Gradle</li>
+              <li>JUnit 5</li>
+              <li>Mockito</li>
+            </ul>
+            <a class="project-card__link" href="https://github.com/teixdavide/FEUP_LDTS_Pacman">View code</a>
+          </article>
+        </div>
+
+        <p class="more-link reveal">
+          <a href="https://github.com/teixdavide?tab=repositories">All repositories on GitHub →</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">© <span data-year>2026</span> Davide Teixeira · built with plain HTML, CSS and Three.js</footer>
+  </body>
+</html>

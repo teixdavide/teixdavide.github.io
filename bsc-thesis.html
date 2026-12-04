@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BSc Thesis · Davide Teixeira</title>
+    <meta name="description" content="BSc thesis: Cone Detection in LiDAR Point Clouds, a ROS 2 perception pipeline for the Formula Student FEUP driverless car, developed at INESC TEC." />
+    <meta property="og:title" content="BSc Thesis · Davide Teixeira" />
+    <meta property="og:description" content="BSc thesis: Cone Detection in LiDAR Point Clouds, a ROS 2 perception pipeline for the Formula Student FEUP driverless car, developed at INESC TEC." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://teixdavide.github.io/bsc-thesis.html" />
+    <meta name="theme-color" content="#0a1324" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1324'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%235b9bff'%3EDT%3C/text%3E%3C/svg%3E" />
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Header: the same on every page. To change the menu, edit it in each .html file. -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="index.html">davide<span>@</span>teixeira</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav">
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="formula-student.html">Formula Student</a></li>
+              <li><a href="msc-thesis.html">MSc Thesis</a></li>
+              <li><a href="bsc-thesis.html" aria-current="page">BSc Thesis</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="education.html">Education</a></li>
+              <li><a href="about.html">About &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="page-head reveal">
+        <p class="section__label">BSc thesis · INESC TEC · 2024</p>
+        <h1 class="section__title">Finding track cones in LiDAR point clouds</h1>
+        <p class="thesis__title">Cone Detection in LiDAR Point Clouds</p>
+      </header>
+
+      <section class="section">
+        <div class="split">
+          <div class="reveal">
+            <p class="section__lead">
+              A driverless Formula Student car navigates by the cones that line the track. For my BSc thesis I
+              built the perception pipeline that finds those cones in raw LiDAR data and tells the rest of the car where
+              they are.
+            </p>
+
+            <div class="result">
+              <span class="result__value">0.063 m</span>
+              <span class="result__label">
+                mean absolute error on cone positions in the Formula Student Driverless Simulator. Also tested on a real
+                LiDAR against OptiTrack motion capture.
+              </span>
+            </div>
+
+            <dl class="meta-list">
+              <dt>Degree</dt>
+              <dd>BSc in Computer Science and Engineering, FEUP (capstone project)</dd>
+              <dt>Where</dt>
+              <dd>INESC TEC, for the Formula Student FEUP team · Feb – Jun 2024</dd>
+              <dt>Supervisors</dt>
+              <dd>Prof. Rosaldo Rossetti (FEUP) and Prof. Marcelo Petry (INESC TEC)</dd>
+              <dt>Built with</dt>
+              <dd>C++, ROS 2 Humble, Formula Student Driverless Simulator, OptiTrack</dd>
+            </dl>
+          </div>
+
+          <figure class="scene-figure reveal">
+            <div class="scene" data-scene="pointcloud">
+              <svg class="scene__fallback" viewBox="0 0 400 300" aria-hidden="true">
+                <g fill="#8fa6cc" opacity="0.5">
+                  <circle cx="200" cy="230" r="1.5" /><circle cx="170" cy="225" r="1.5" /><circle cx="230" cy="225" r="1.5" />
+                  <circle cx="140" cy="215" r="1.5" /><circle cx="260" cy="215" r="1.5" /><circle cx="200" cy="200" r="1.5" />
+                </g>
+                <g>
+                  <circle cx="150" cy="170" r="5" fill="#3d7bd9" /><circle cx="250" cy="170" r="5" fill="#f2c14e" />
+                  <circle cx="165" cy="130" r="4" fill="#3d7bd9" /><circle cx="245" cy="130" r="4" fill="#f2c14e" />
+                  <circle cx="180" cy="100" r="3" fill="#3d7bd9" /><circle cx="245" cy="100" r="3" fill="#f2c14e" />
+                </g>
+              </svg>
+              <div class="scene__legend" aria-hidden="true">
+                <span><i class="dot" style="background: var(--cone-blue)"></i>left</span>
+                <span><i class="dot" style="background: var(--cone-yellow)"></i>right</span>
+              </div>
+            </div>
+            <ol class="scene-steps mono" aria-hidden="true">
+              <li data-pipeline-step>raw scan</li>
+              <li data-pipeline-step>ground removed</li>
+              <li data-pipeline-step>clusters</li>
+              <li data-pipeline-step>cones</li>
+            </ol>
+            <figcaption class="scene-note mono">
+              A simulated 32-beam LiDAR scan of a cone track, replaying the pipeline. An illustration, not data from the
+              thesis. Drag to look around.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="pipeline-title">
+        <div class="reveal">
+          <p class="section__label">The pipeline</p>
+          <h2 class="section-subtitle" id="pipeline-title">From a point cloud to a list of cones</h2>
+          <div class="prose">
+            <p>
+              The system is written in <strong>C++ on ROS 2</strong> as a pipeline: each stage does one job and hands its
+              result to the next, so stages can be tuned or replaced on their own.
+            </p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Ground removal</h3>
+            <p>
+              RANSAC fits the ground plane and removes its points. Running it inside cylindrical sectors of the cloud
+              makes the ground test stricter and more precise.
+            </p>
+          </li>
+          <li class="reveal">
+            <h3>Clustering</h3>
+            <p>DBSCAN groups the remaining points into clusters, each one a candidate cone.</p>
+          </li>
+          <li class="reveal">
+            <h3>Cone validation</h3>
+            <p>
+              Two checks throw out what is not a cone: every point must fit inside a cylinder the size of a competition
+              cone, and the cluster must be no taller than a cone above the RANSAC ground plane.
+            </p>
+          </li>
+          <li class="reveal">
+            <h3>Colour from intensity</h3>
+            <p>
+              Blue and yellow cones have opposite stripe patterns, which show up in the LiDAR's reflectivity. Fitting a
+              parabola to intensity against height tells them apart from the sign of its curvature.
+            </p>
+          </li>
+          <li class="reveal">
+            <h3>Centre estimation</h3>
+            <p>
+              Each cluster becomes one point. Three methods were implemented: the centroid, a circle through three points
+              near the ground, and ICP alignment against a cone model drawn in Autodesk Fusion.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="validation-title">
+        <div class="reveal">
+          <p class="section__label">Validation</p>
+          <h2 class="section-subtitle" id="validation-title">How it was tested</h2>
+        </div>
+
+        <div class="metrics">
+          <div class="fact reveal">
+            <span class="fact__value">0.063 m</span>
+            <span class="fact__label">mean absolute error in simulation (FSDS), 0.12 m root mean squared error</span>
+          </div>
+          <div class="fact reveal">
+            <span class="fact__value">~13,000</span>
+            <span class="fact__label">points per real point cloud in the execution-time tests, run on six clouds</span>
+          </div>
+          <div class="fact reveal">
+            <span class="fact__value">32 beams</span>
+            <span class="fact__label">RoboSense RS-Helios LiDAR on a small robot for the OptiTrack tests</span>
+          </div>
+        </div>
+
+        <div class="prose reveal">
+          <p>
+            <strong>Performance.</strong> Unit tests timed each stage on real point clouds. RANSAC grew linearly with
+            the number of points and DBSCAN as <span class="mono">n log n</span>; cone colouring, although quadratic,
+            stayed cheaper than clustering because it runs on one small cluster at a time.
+          </p>
+          <p>
+            <strong>Accuracy.</strong> An evaluation ROS node compared the detected cones with ground truth. In the
+            Formula Student Driverless Simulator the cones landed within centimetres of their true positions. Indoors,
+            with OptiTrack providing ground truth, the pipeline still found the cones but with larger errors.
+          </p>
+        </div>
+
+        <div class="gallery" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <figure class="photo reveal">
+            <img src="assets/bsc/simulator-detected-cones.jpg" alt="Simulated LiDAR point cloud with the cones the pipeline detected marked as cylinders" width="729" height="759" loading="lazy" />
+            <figcaption>In the Formula Student Driverless Simulator: the point cloud and the cones the pipeline detected.</figcaption>
+          </figure>
+          <figure class="photo reveal">
+            <img src="assets/bsc/eve-robot-with-cones.jpg" alt="A small robot carrying a LiDAR among blue and yellow cones on a lab floor" width="750" height="1000" loading="lazy" />
+            <figcaption>The indoor tests: a small robot carrying the LiDAR among cones tracked by OptiTrack.</figcaption>
+          </figure>
+        </div>
+
+        <p class="callout reveal">
+          <strong>What the indoor tests taught me.</strong> The pipeline was designed for outdoor tracks: indoors, RANSAC
+          struggled with several planes at once, ICP never converged, and that LiDAR's reflectivity was not enough to
+          tell cone colours apart. Those findings shaped the next steps: faster execution and more robust detection.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">© <span data-year>2026</span> Davide Teixeira · built with plain HTML, CSS and Three.js</footer>
+  </body>
+</html>

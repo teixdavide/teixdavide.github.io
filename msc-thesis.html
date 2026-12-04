@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MSc Thesis · Davide Teixeira</title>
+    <meta name="description" content="MSc thesis: torque vectoring and traction control for an electric Formula Student prototype with two independent rear-wheel motors." />
+    <meta property="og:title" content="MSc Thesis · Davide Teixeira" />
+    <meta property="og:description" content="MSc thesis: torque vectoring and traction control for an electric Formula Student prototype with two independent rear-wheel motors." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://teixdavide.github.io/msc-thesis.html" />
+    <meta name="theme-color" content="#0a1324" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1324'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%235b9bff'%3EDT%3C/text%3E%3C/svg%3E" />
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Header: the same on every page. To change the menu, edit it in each .html file. -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="index.html">davide<span>@</span>teixeira</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav">
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="formula-student.html">Formula Student</a></li>
+              <li><a href="msc-thesis.html" aria-current="page">MSc Thesis</a></li>
+              <li><a href="bsc-thesis.html">BSc Thesis</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="education.html">Education</a></li>
+              <li><a href="about.html">About &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="page-head reveal">
+        <p class="section__label">MSc thesis · FEUP · 2026</p>
+        <h1 class="section__title">Torque vectoring for an electric race car</h1>
+        <p class="thesis__title">
+          Advanced control system of a Formula Student prototype with two independent single-wheel motors
+        </p>
+      </header>
+
+      <section class="section">
+        <div class="split split--reverse">
+          <div class="reveal">
+            <p class="section__lead">
+              With one motor per rear wheel, a car can push the outer wheel harder than the inner one and help itself
+              turn. My master's dissertation designed and built that controller for the team's electric prototype.
+            </p>
+
+            <div class="result">
+              <span class="result__value">5–13%</span>
+              <span class="result__label">
+                lower skidpad lap times than an open differential, in closed-loop simulation with IPG CarMaker. The gain
+                was largest on low-grip surfaces.
+              </span>
+            </div>
+
+            <dl class="meta-list">
+              <dt>Degree</dt>
+              <dd>MSc in Computer Science and Engineering, FEUP</dd>
+              <dt>Supervisor</dt>
+              <dd>Prof. Rui Esteves Araújo</dd>
+              <dt>Vehicle</dt>
+              <dd>FS FEUP 03, Formula Student FEUP's electric prototype</dd>
+              <dt>Built with</dt>
+              <dd>C++, ROS 2, IPG CarMaker, Simulink</dd>
+            </dl>
+
+            <div class="buttons" style="margin-top: 28px">
+              <a class="button button--primary" href="https://repositorio-aberto.up.pt/handle/10216/175660">Read the thesis</a>
+              <a class="button" href="https://github.com/teixdavide/torque-vectoring">Code on GitHub</a>
+            </div>
+          </div>
+
+          <figure class="scene-figure reveal">
+            <div class="scene" data-scene="skidpad">
+              <svg class="scene__fallback" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke-width="10">
+                <circle cx="140" cy="150" r="80" stroke="#16274a" />
+                <circle cx="260" cy="150" r="80" stroke="#16274a" />
+                <path d="M200 150 a60 60 0 1 0 0 .1 M200 150 a60 60 0 1 1 0 .1" stroke="#5b9bff" stroke-width="2" />
+              </svg>
+            </div>
+            <figcaption class="scene-note mono">
+              The Formula Student skidpad. Arrows show the outer rear wheel getting more torque. An illustration, not
+              simulation output. Drag to rotate.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="approach-title">
+        <div class="reveal">
+          <p class="section__label">Approach</p>
+          <h2 class="section-subtitle" id="approach-title">How the controller works</h2>
+          <div class="prose">
+            <p>
+              The dissertation starts with a review of ground vehicle dynamics. The control architecture follows the
+              algorithm proposed by <strong>Fujimoto et al.</strong>, adapted and tuned to the characteristics of the FS
+              FEUP 03, which drives its two rear wheels with independent motors. A wheel-slip-based
+              <strong>traction control</strong> system sits on top of it.
+            </p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Reference</h3>
+            <p>From speed and steering angle, work out the yaw rate the driver is asking for.</p>
+          </li>
+          <li class="reveal">
+            <h3>Yaw-moment control</h3>
+            <p>Compare it with the measured yaw rate and request a corrective yaw moment.</p>
+          </li>
+          <li class="reveal">
+            <h3>Torque allocation</h3>
+            <p>Split the total torque between the two rear wheels so the difference produces that yaw moment.</p>
+          </li>
+          <li class="reveal">
+            <h3>Traction control</h3>
+            <p>Watch each rear wheel's slip and cut its torque when it starts to spin, especially on low grip.</p>
+          </li>
+        </ol>
+
+        <figure class="photo photo--light reveal" style="max-width: 640px; margin-top: 28px">
+          <img src="assets/msc/fs-feup-03-render.jpg" alt="Render of the FS FEUP 03 race car" width="1000" height="600" loading="lazy" />
+          <figcaption>The FS FEUP 03 design: two motors, one per rear wheel, with an electronic differential. Render from my thesis presentation.</figcaption>
+        </figure>
+
+        <div class="prose reveal" style="margin-top: 28px">
+          <p>
+            It is written in <strong>C++ on ROS 2</strong> so it can later be integrated into the physical car, and was
+            validated through closed-loop simulations in IPG Automotive's <strong>CarMaker</strong>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="results-title">
+        <div class="reveal">
+          <p class="section__label">Results</p>
+          <h2 class="section-subtitle" id="results-title">What changed, in simulation</h2>
+        </div>
+        <div class="metrics">
+          <div class="fact reveal">
+            <span class="fact__value">5–13%</span>
+            <span class="fact__label">lower lap times in the standard Formula Student skidpad test, versus an open differential</span>
+          </div>
+          <div class="fact reveal">
+            <span class="fact__value">Lower</span>
+            <span class="fact__label">yaw-rate tracking error, with better cornering behaviour</span>
+          </div>
+          <div class="fact reveal">
+            <span class="fact__value">Less slip</span>
+            <span class="fact__label">rear-wheel slip reduced by traction control, mitigating wheel spin on low grip</span>
+          </div>
+        </div>
+        <p class="callout reveal">
+          <strong>All results are from simulation.</strong> The work provides a foundation for experimental validation
+          on the physical prototype.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">© <span data-year>2026</span> Davide Teixeira · built with plain HTML, CSS and Three.js</footer>
+  </body>
+</html>
